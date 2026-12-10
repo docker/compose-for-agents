@@ -1,0 +1,23 @@
+services:
+
+  agent:
+    image: demo/floo-agent
+    build:
+      context: .
+    # Floo is a remote MCP server, so there is no local MCP gateway or
+    # catalog server to run: the agent connects to it directly over
+    # Streamable HTTP with the FLOO_KEY from .mcp.env as a Bearer token.
+    env_file:
+      - .mcp.env
+    environment:
+      - FLOO_MCP_URL=https://api.getfloo.com/mcp
+      - QUESTION=List my Floo apps, then create and deploy a small hello-world app called hello-floo.
+    models:
+      qwen3:
+        endpoint_var: MODEL_RUNNER_URL
+        model_var: MODEL_RUNNER_MODEL
+
+models:
+  qwen3:
+    model: ai/qwen3:8B-Q4_0
+    context_size: 15000
