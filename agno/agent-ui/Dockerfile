@@ -1,4 +1,4 @@
-FROM node:26.12.1-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates && \
     dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ca-certificates)" ge '20250419~deb12u2' && \
