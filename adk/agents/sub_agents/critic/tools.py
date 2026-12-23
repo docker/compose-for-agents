@@ -42,7 +42,9 @@ def create_mcp_toolsets(
             raise ValueError("invalid MCP gateway URL")
         host, port = parsed.hostname, parsed.port or 80
         _tcp_check(host, port)
-        conn_params = SseConnectionParams(url=endpoint)
+        token = os.environ.get("MCP_GATEWAY_AUTH_TOKEN")
+        headers = {"Authorization": f"Bearer {token}"} if token else None
+        conn_params = SseConnectionParams(url=endpoint, headers=headers)
     else:
         host, port_str = endpoint.split(":")
         _tcp_check(host, int(port_str))

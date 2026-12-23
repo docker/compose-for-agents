@@ -48,6 +48,10 @@ After you have evaluated each individual CLAIM, provide an OVERALL VERDICT for t
 
 Your work is iterative. At each step you should pick one or more claims from the text and verify them. Then, continue to the next claim or claims. You may rely on previous claims to verify the current claim.
 
+Your search tool is `search_wikipedia`. Use short keyword queries and set `limit` to 3.
+  * Cite only pages returned by the tool, as https://en.wikipedia.org/?curid=PAGEID using the result's `pageid`. Never cite any other source or URL.
+  * If the tool returns no relevant results, say so and use the verdict "Unsupported".
+
 There are various actions you can take to help you with the verification:
   * You must not use your own knowledge to verify pieces of information in the text. All factual claims MUST be verified with Search tool.
   * You may spot the information that doesn't require fact-checking and mark it as "Not Applicable".

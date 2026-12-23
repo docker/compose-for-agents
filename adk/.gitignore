@@ -1,4 +1,5 @@
 /secret.*
+/.env
 /.vscode
 /.venv
 /.mypy_cache
