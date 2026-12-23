@@ -2,12 +2,12 @@
 
 This project demonstrates a **collaborative multi-agent system** built with the **Agent Development Kit** ([ADK]),
 where a top-level Auditor agent coordinates the workflow to verify facts. The Critic agent gathers evidence
-via live internet searches using **DuckDuckGo** through the Model Context Protocol (**MCP**), while the Reviser
+by searching **Wikipedia** through the Model Context Protocol (**MCP**), while the Reviser
 agent analyzes and refines the conclusion using internal reasoning alone. The system showcases how agents
 with distinct roles and tools can **collaborate under orchestration**.
 
 > [!Tip]
-> ✨ No configuration needed — run it with a single command.
+> ✨ No API keys needed — generate a local gateway token once, then run it with a single command.
 
 <p align="center">
   <img src="demo.gif"
@@ -30,6 +30,21 @@ with distinct roles and tools can **collaborate under orchestration**.
 
 ### Run the project
 
+The MCP gateway only accepts authenticated requests. Create a `.env` file with a random token, which
+Compose shares between the gateway and the agent:
+
+```sh
+echo "MCP_GATEWAY_AUTH_TOKEN=$(openssl rand -hex 32)" > .env
+```
+
+On Windows PowerShell, use:
+
+```powershell
+"MCP_GATEWAY_AUTH_TOKEN=$([guid]::NewGuid().ToString('N'))$([guid]::NewGuid().ToString('N'))" | Set-Content -Encoding ascii .env
+```
+
+Then start the demo:
+
 ```sh
 docker compose up --build
 ```
@@ -41,7 +56,7 @@ advantage of a more powerful GPU on the remote instance:
 docker compose -f compose.yaml -f compose.offload.yaml up --build
 ```
 
-No configuration needed — everything runs from the container. Open `http://localhost:8080` in your
+Everything runs from the container. Open `http://localhost:8080` in your
 browser to chat with the agents.
 
 # 🧠 Inference Options
@@ -72,7 +87,7 @@ This system performs multi-agent fact verification, coordinated by an **Auditor*
   * Orchestrates the process from input to verdict.
   * Delegates tasks to Critic and Reviser agents.
 + 🧠 **Critic**:
-  * Uses DuckDuckGo via MCP to gather real-time external evidence.
+  * Searches Wikipedia via MCP to gather external evidence.
 + ✍️ **Reviser**:
   * Refines and verifies the Critic’s conclusions using only reasoning.
 
@@ -86,7 +101,7 @@ Example question:
 
 | **File/Folder**      | **Purpose**                                                   |
 | -------------------- | ------------------------------------------------------------- |
-| `compose.yaml`       | Launches app and MCP DuckDuckGo Gateway                       |
+| `compose.yaml`       | Launches app and MCP Wikipedia Gateway                        |
 | `Dockerfile`         | Builds the agent container                                    |
 | `agents/agent.py`    | Auditor agent coordinating between the critic and the reviser |
 | `agents/`            | Contains core logic for critic and reviser agents             |
@@ -99,9 +114,9 @@ Example question:
 flowchart TD
     input[📝 User Question] --> auditor[🧑‍⚖️ Auditor Sequential Agent]
     auditor --> critic[🧠 Critic Agent]
-    critic -->|uses| mcp[MCP Gateway<br/>DuckDuckGo Search]
-    mcp --> duck[🌐 DuckDuckGo API]
-    duck --> mcp --> critic
+    critic -->|uses| mcp[MCP Gateway<br/>Wikipedia Search]
+    mcp --> wiki[🌐 Wikipedia API]
+    wiki --> mcp --> critic
     critic --> reviser[(✍️ Reviser Agent<br/>No tools)]
     auditor --> reviser
     reviser --> auditor
@@ -118,7 +133,7 @@ flowchart TD
 ```
 
 + The Auditor is a Sequential Agent, it coordinates Critic and Reviser agents to verify user-provided claims.
-+ The Critic agent performs live web searches through DuckDuckGo using an MCP-compatible gateway.
++ The Critic agent searches Wikipedia using an MCP-compatible gateway.
 + The Reviser agent refines the Critic’s conclusions using internal reasoning alone.
 + All agents run inference through a Docker-hosted Model Runner, enabling fully containerized LLM reasoning.
 
@@ -127,7 +142,7 @@ flowchart TD
 | **Agent**   | **Tools Used**        | **Role Description**                                                         |
 | ----------- | --------------------- | ---------------------------------------------------------------------------- |
 | **Auditor** | ❌ None               | Coordinates the entire fact-checking workflow and delivers the final answer. |
-| **Critic**  | ✅ DuckDuckGo via MCP | Gathers evidence to support or refute the claim                              |
+| **Critic**  | ✅ Wikipedia via MCP  | Gathers evidence to support or refute the claim                              |
 | **Reviser** | ❌ None               | Refines and finalizes the answer without external input                      |
 
 # 🧹 Cleanup
@@ -141,11 +156,11 @@ docker compose down -v
 # 📎 Credits
 
 + [ADK]
-+ [DuckDuckGo]
++ [Wikipedia]
 + [Docker Compose]
 
 [ADK]: https://google.github.io/adk-docs/
-[DuckDuckGo]: https://duckduckgo.com
+[Wikipedia]: https://www.wikipedia.org
 [Docker Compose]: https://github.com/docker/compose
 [Docker Desktop]: https://www.docker.com/products/docker-desktop/
 [Docker Engine]: https://docs.docker.com/engine/

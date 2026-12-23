@@ -22,7 +22,7 @@ from google.adk.models.lite_llm import LiteLlm
 from . import prompt
 from .tools import create_mcp_toolsets
 
-tools = create_mcp_toolsets(tools_cfg=["mcp/duckduckgo:search"])
+tools = create_mcp_toolsets(tools_cfg=["mcp/wikipedia-mcp:search_wikipedia"])
 
 critic_agent = Agent(
     # OPENAI_MODEL_NAME is set by entrypoint.sh with the model name

@@ -8,6 +8,8 @@ services:
     environment:
       # point adk at the MCP gateway
       - MCPGATEWAY_ENDPOINT=http://mcp-gateway:8811/sse
+      # read from .env and shared with mcp-gateway, which rejects unauthenticated requests
+      - MCP_GATEWAY_AUTH_TOKEN
     depends_on:
       - mcp-gateway
     models:
@@ -19,10 +21,13 @@ services:
     # mcp-gateway secures your MCP servers
     image: docker/mcp-gateway:latest
     use_api_socket: true
+    environment:
+      - MCP_GATEWAY_AUTH_TOKEN
     command:
       - --transport=sse
       # add any MCP servers you want to use
-      - --servers=duckduckgo
+      - --servers=wikipedia-mcp
+      - --tools=search_wikipedia
 
 models:
   gemma3:
